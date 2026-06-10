@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://cl11onksxh8ef"]
+
+[ext_resource type="Texture2D" uid="uid://c7m80kqjqeafd" path="res://assets/black.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://bq7t3k6m27arl" path="res://scripts/player_controller.gd" id="2_0wfyh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sgp6g"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5qli"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(0.98057175, 1.0026125)
+
+[node name="mainScene" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-2, 4)
+
+[node name="Background" type="MeshInstance2D" parent="."]
+position = Vector2(-1.5, 3.500019)
+scale = Vector2(1147, 643.00006)
+mesh = SubResource("BoxMesh_sgp6g")
+texture = ExtResource("1_o5qli")
+
+[node name="stick" type="MeshInstance2D" parent="Background"]
+position = Vector2(0.0013077594, -0.0031104786)
+scale = Vector2(0.02092415, 0.9999999)
+mesh = SubResource("BoxMesh_o5qli")
+
+[node name="Player1" type="MeshInstance2D" parent="."]
+position = Vector2(-549, -1.0000076)
+scale = Vector2(-22.435884, 185.51538)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Player1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1/RigidBody2D"]
+position = Vector2(0, 4.0978193e-08)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Player2" type="MeshInstance2D" parent="."]
+position = Vector2(543, 2.000002)
+scale = Vector2(-22.435884, 185.51538)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Player2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2/RigidBody2D"]
+position = Vector2(-0.022285461, 0.005390372)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="PlayerController" type="Node" parent="." node_paths=PackedStringArray("player1", "player2")]
+script = ExtResource("2_0wfyh")
+player1 = NodePath("../Player1")
+player2 = NodePath("../Player2")
